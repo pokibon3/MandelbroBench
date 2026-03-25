@@ -1,0 +1,93 @@
+// ch32v003 double
+System Clock: 48000000 Hz
+RCC->CTLR:  0x03085483
+RCC->CFGR0: 0x0000000a
+FLASH->ACTLR: 0x00000001
+time = 1548550 us, calc count = 11884
+time = 1548550 us, calc count = 11884
+time = 1548550 us, calc count = 11884
+time = 1548550 us, calc count = 11884
+time = 1548550 us, calc count = 11884
+time = 1548550 us, calc count = 11884
+time = 1548550 us, calc count = 11884
+time = 1548550 us, calc count = 11884
+
+// ch32v003 float
+System Clock: 48000000 Hz
+RCC->CTLR:  0x03085483
+RCC->CFGR0: 0x0000000a
+FLASH->ACTLR: 0x00000001
+time = 1183414 us, calc count = 11884
+time = 1183415 us, calc count = 11884
+time = 1183415 us, calc count = 11884
+time = 1183414 us, calc count = 11884
+time = 1183414 us, calc count = 11884
+time = 1183414 us, calc count = 11884
+
+// ch32v006 float
+System Clock: 48000000 Hz
+RCC->CTLR:  0x03088883
+RCC->CFGR0: 0x0000000a
+FLASH->ACTLR: 0x00000002
+time = 604385 us, calc count = 11884
+time = 604385 us, calc count = 11884
+time = 604385 us, calc count = 11884
+time = 604385 us, calc count = 11884
+time = 604385 us, calc count = 11884
+time = 604385 us, calc count = 11884
+time = 604385 us, calc count = 11884
+time = 604385 us, calc count = 11884
+time = 604385 us, calc count = 11884
+time = 604385 us, calc count = 11884
+
+
+// ch32v006 double
+System Clock: 48000000 Hz
+RCC->CTLR:  0x03088883
+RCC->CFGR0: 0x0000000a
+FLASH->ACTLR: 0x00000002
+time = 788297 us, calc count = 11884
+time = 788297 us, calc count = 11884
+time = 788297 us, calc count = 11884
+time = 788297 us, calc count = 11884
+time = 788297 us, calc count = 11884
+time = 788297 us, calc count = 11884
+time = 788297 us, calc count = 11884
+time = 788297 us, calc count = 11884
+
+// ch32v006 clock = 24MHz ACTLR=1
+System Clock: 24000000 Hz
+RCC->CTLR:  0x00088883
+RCC->CFGR0: 0x00000000
+FLASH->ACTLR: 0x00000001
+time = 1094986 us, calc count = 11884
+time = 1094986 us, calc count = 11884
+time = 1094986 us, calc count = 11884
+time = 1094986 us, calc count = 11884
+time = 1094986 us, calc count = 11884
+time = 1094986 us, calc count = 11884
+time = 1094986 us, calc count = 11884
+time = 1094986 us, calc count = 11884
+
+
+// ch32v006 clock = 24MHz ACTLR = 2
+time = 788297 us, calc count = 11884
+System Clock: 24000000 Hz
+RCC->CTLR:  0x00088883
+RCC->CFGR0: 0x00000000
+FLASH->ACTLR: 0x00000002
+time = 1560481 us, calc count = 11884
+time = 1560481 us, calc count = 11884
+time = 1560481 us, calc count = 11884
+time = 1560481 us, calc count = 11884
+time = 1560481 us, calc count = 11884
+time = 1560481 us, calc count = 11884
+time = 1560481 us, calc count = 11884
+time = 1560481 us, calc count = 11884
+time = 1560481 us, calc count = 11884
+time = 1560481 us, calc count = 11884
+
+riscv-wch-elf-gcc (xPack GNU RISC-V Embedded GCC arm64) 12.2.0
+Copyright (C) 2022 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
