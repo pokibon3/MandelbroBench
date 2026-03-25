@@ -1,38 +1,71 @@
 # MandelbroBench for UIAPduino on PlatformIO
 
-This project is prepared to run the Mandelbrot benchmark on `UIAPduino Pro Micro CH32V003 v1.4` using `PlatformIO` with the Arduino framework.
+マンデルブロ集合の計算ベンチマークを `UIAPduino` シリーズで実行するプロジェクトです。
+`PlatformIO` + `ch32v003fun` フレームワークを使用します。
+
+参考: [ASCIIART(マンデルブロ集合)ベンチマーク](http://haserin09.la.coocan.jp/asciiart.html)
+
+## 対応ボード
+
+| env | ボード | フレームワーク |
+|-----|--------|---------------|
+| `uiapduino_ch32v003_o3` | UIAPduino Pro Micro CH32V003 v1.4 | ch32v003fun |
+| `uiapduino_ch32v006_o3` | UIAPduino Pro Micro CH32V006 v1.1 | ch32v003fun |
+
+デフォルトは `uiapduino_ch32v006_o3`。
 
 ## Requirements
 
-- PlatformIO CLI or PlatformIO IDE
-- A `UIAPduino Pro Micro CH32V003 v1.4`
+- PlatformIO CLI または PlatformIO IDE
+- WCH-Link デバッガ
+- UIAPduino Pro Micro CH32V003 v1.4 または UIAPduino CH32V006
 
 ## Build
 
 ```bash
+# デフォルト環境 (CH32V006)
 pio run
+
+# 環境を指定してビルド
+pio run -e uiapduino_ch32v003_o3
+pio run -e uiapduino_ch32v006_o3
 ```
 
 ## Upload
 
-1. Put the board into write standby mode.
-   Press and hold reset, connect USB, then release reset immediately.
-2. Run:
-
 ```bash
 pio run -t upload
+pio run -e uiapduino_ch32v003_o3 -t upload
 ```
-
-This project uses `minichlink` with the UIAPduino VID/PID selector `0x1209b803`.
 
 ## Serial output
 
-The sketch prints the benchmark result at `115200` baud.
+115200 baud、UART TX = PD5
 
-On this board, `Serial` is UART-style output, so you typically need a USB-to-serial adapter or equivalent debug wiring to read the output.
+```bash
+screen /dev/tty.usbmodem... 115200
+# 終了: Ctrl+A → K → Y
+```
+
+出力例:
+```
+time = 745123 us, calc count = 34918
+```
+
+## 浮動小数点精度の切り替え
+
+`src/main.cpp` の先頭で `USE_FLOAT` を定義すると `float`、コメントアウトで `double` を使用します。
+
+```cpp
+//#define USE_FLOAT   // コメントを外すとfloat、コメントアウトでdouble
+```
+
+CH32V006 は `zmmul` 拡張（ハードウェア乗算命令）を持つため、CH32V003 より約2倍高速です。
+どちらもクロックは 48MHz (HSI 24MHz × PLL ×2)、ソフトウェア浮動小数点演算です。
 
 ## Files
 
-- `platformio.ini`: PlatformIO environment for UIAPduino
-- `src/main.cpp`: Arduino sketch adapted from the original `mandelbro.ino`
-- `mandelbro.ino`: original source kept as reference
+- `platformio.ini`: PlatformIO 環境設定
+- `src/main.cpp`: ベンチマーク本体
+- `src/funconfig.h`: ch32v003fun フレームワーク設定
+- `mandelbro.ino`: オリジナルソース（参照用）
