@@ -55,7 +55,7 @@ int main(void)
     while (1)
     {
         int i, x, y;
-        real_t a, b, ca, cb, t;
+        float a, b, ca, cb, t;
         int calcCount = 0;
         uint32_t t0, t1;
 
