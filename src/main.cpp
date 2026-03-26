@@ -7,7 +7,7 @@
 #include <stdio.h>
 
 // リテラル精度の切り替え: コメントを外すとfloat、コメントアウトでdouble
-#define USE_FLOAT
+//#define USE_FLOAT
 
 #ifdef USE_FLOAT
     typedef float  real_t;
